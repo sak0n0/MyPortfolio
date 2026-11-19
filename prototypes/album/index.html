@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SakDev — Album prototype</title>
+  <meta name="description" content="Throwaway prototype of the SakDev interactive album. Not the real site.">
+  <link rel="stylesheet" href="album.css">
+</head>
+<body>
+  <!-- PROTOTYPE ONLY — provisional styles, not the approved design system. -->
+  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+    <h1 class="hero__title">Sak<em>Dev</em></h1>
+
+    <div class="hero__meta mono">
+      <p>Data Science<br>ACLEDA University of Business</p>
+      <a class="link-arrow" href="mailto:[TODO-email]">↳ Email me</a>
+    </div>
+
+    <p class="hero__side hero__side--left mono" aria-hidden="true">Vol. 01 — The collection</p>
+
+    <!-- The album -->
+    <section class="stage" aria-label="SakDev Volume 01 album">
+      <p id="album-help" class="visually-hidden">
+        Interactive album. Use the arrow keys to rotate it, F to flip it, Home to reset.
+        The back cover lists projects.
+      </p>
+      <div class="album-wrap" id="albumWrap">
+        <div class="album" id="album"
+             tabindex="0"
+             role="group"
+             aria-roledescription="3D album"
+             aria-label="SakDev Vol. 01 — drag or use arrow keys to rotate"
+             aria-describedby="album-help">
+
+          <!-- Vinyl (sits between front and back cover) -->
+          <div class="vinyl-slide" aria-hidden="true">
+            <div class="vinyl">
+              <div class="vinyl__label">
+                <span>SakDev</span>
+                <span>Vol. 01</span>
+              </div>
+            </div>
+            <div class="vinyl__sheen"></div>
+          </div>
+
+          <!-- Front cover -->
+          <div class="face face--front" id="faceFront">
+            <div class="cover">
+              <div class="cover__lines" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="cover__top mono">SakDev — Vol. 01</span>
+              <span class="cover__title">Sak<em>Dev</em></span>
+              <span class="cover__bottom mono">The collection<br>Est. 2026</span>
+            </div>
+          </div>
+
+          <!-- Back cover: project tracklist -->
+          <div class="face face--back" id="faceBack" inert>
+            <div class="back">
+              <span class="back__top mono">Side A — Projects</span>
+              <ol class="tracklist">
+                <li>
+                  <a href="#works">
+                    <span class="tracklist__no mono">01</span>
+                    <span class="tracklist__name">Calculator</span>
+                    <span class="tracklist__tag mono">Python</span>
+                  </a>
+                </li>
+                <li class="tracklist__pending">
+                  <span class="tracklist__no mono">02</span>
+                  <span class="tracklist__name">In progress</span>
+                  <span class="tracklist__tag mono">—</span>
+                </li>
+              </ol>
+              <span class="back__bottom mono">SakDev · Data Science</span>
+            </div>
+          </div>
+
+          <!-- Edges (thickness of the sleeve) -->
+          <div class="edge edge--right" aria-hidden="true"></div>
+          <div class="edge edge--left" aria-hidden="true"></div>
+          <div class="edge edge--top" aria-hidden="true"></div>
+          <div class="edge edge--bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero__side hero__side--right mono now-playing">
+      <span class="now-playing__label" id="npState" aria-live="polite">Not playing</span>
+      <span class="now-playing__track">Tena — Love Is Singular</span>
+      <span class="now-playing__time" id="npTime" aria-hidden="true">00:00 / --:--</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" type="button" aria-pressed="false">
+        <span class="btn__icon" aria-hidden="true">▶</span>
+        <span class="btn__text">Play</span>
+      </button>
+      <button class="btn btn--ghost" id="flipBtn" type="button">Flip album</button>
+      <p class="controls__hint mono" aria-hidden="true">Drag to rotate · ← → ↑ ↓ · F to flip</p>
+    </div>
+
+    <!-- YouTube player must remain visible (YouTube API terms, min 200×200). Loaded only after Play. -->
+    <aside class="source" id="source" hidden aria-label="Music source">
+      <p class="source__label mono">Source — YouTube / Tena Khimphun (official)</p>
+      <div class="source__frame"><div id="ytPlayer"></div></div>
+      <p class="source__error mono" id="sourceError" hidden></p>
+    </aside>
+    </section>
+
+    <!-- =========================================================
+         Section 01 — The Collection (Option 1)
+         ========================================================= -->
+    <section class="works" id="works" aria-label="The Collection">
+      <header class="works__header">
+        <p class="works__kicker mono">01 — Selected Works</p>
+        <h2 class="works__title">The <em>Collection</em></h2>
+      </header>
+
+      <!-- Horizontal index readout row (Reference R-01) -->
+      <div class="works__readout" role="region" aria-label="Active project readout">
+        <span class="edge-marker edge-marker--left" aria-hidden="true"></span>
+        <div class="works__counter mono">
+          <span id="worksIndex">01 / 01</span>
+          <div class="works__nav">
+            <button class="works__nav-btn" id="prevWorkBtn" type="button" aria-label="Previous project" disabled>←</button>
+            <button class="works__nav-btn" id="nextWorkBtn" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <div class="works__name" id="worksName">Calculator</div>
+        <div class="works__meta mono" id="worksMeta">Python · / 2026</div>
+        <div class="works__action mono">
+          <button class="link-arrow link-btn" id="inspectBtn" type="button" aria-expanded="false" aria-controls="linerNotes">
+            ↳ View liner notes
+          </button>
+        </div>
+        <span class="edge-marker edge-marker--right" aria-hidden="true"></span>
+      </div>
+
+      <!-- Centered 3D sleeved project card stack -->
+      <div class="works__stage" id="worksStage">
+        <article class="project-card is-active" data-index="0" tabindex="0" aria-label="Project 01: Python Calculator">
+          <div class="project-card__inner">
+            <span class="project-card__top mono">Track 01 — Python</span>
+            <h3 class="project-card__title">Calcu<em>lator</em></h3>
+            <span class="project-card__bottom mono">Function · Arithmetic · 2026</span>
+          </div>
+        </article>
+
+        <article class="project-card is-queued" data-index="1" tabindex="0" aria-label="Project 02: In progress">
+          <div class="project-card__inner project-card__inner--queued">
+            <span class="project-card__top mono">Track 02 — Queued</span>
+            <h3 class="project-card__title">In <em>Progress</em></h3>
+            <span class="project-card__bottom mono">[TODO: Next investigation]</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Expandable Liner Notes & Live Calculator Tester -->
+      <div class="liner-notes" id="linerNotes" hidden>
+        <div class="liner-notes__col">
+          <p class="liner-notes__label mono">Liner notes — 01 / Calculator</p>
+          <p class="liner-notes__desc">
+            A Python calculator function built to practice arithmetic logic, conditional branching, and clean input handling.
+          </p>
+          <p class="liner-notes__todo mono">[TODO: Replace the sample snippet below with your exact Python code]</p>
+          <pre class="code-block"><code>def calculate(a, b, op):
+    if op == "+":
+        return a + b
+    elif op == "-":
+        return a - b
+    elif op == "*":
+        return a * b
+    elif op == "/":
+        return "Error: division by zero" if b == 0 else a / b
+    return "Invalid operator"</code></pre>
+        </div>
+
+        <div class="liner-notes__col">
+          <p class="liner-notes__label mono">Interactive test pad</p>
+          <form class="calc-pad" id="calcForm">
+            <div class="calc-pad__row">
+              <label class="calc-pad__field">
+                <span class="mono">Value A</span>
+                <input type="number" step="any" id="calcA" value="12" required>
+              </label>
+              <label class="calc-pad__field calc-pad__field--op">
+                <span class="mono">Op</span>
+                <select id="calcOp" aria-label="Operator">
+                  <option value="+">+</option>
+                  <option value="-">−</option>
+                  <option value="*">×</option>
+                  <option value="/">÷</option>
+                </select>
+              </label>
+              <label class="calc-pad__field">
+                <span class="mono">Value B</span>
+                <input type="number" step="any" id="calcB" value="4" required>
+              </label>
+            </div>
+            <div class="calc-pad__footer">
+              <button class="btn" type="submit">Run calculate()</button>
+              <output class="calc-pad__result mono" id="calcResult" aria-live="polite">= 16</output>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="album.js" defer></script>
+</body>
+</html>

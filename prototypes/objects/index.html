@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SakDev — 3D Objects Sandbox</title>
+  <meta name="description" content="Interactive test space for SakDev 3D objects and invisible item bar switcher.">
+  <link rel="stylesheet" href="objects.css?v=6">
+</head>
+<body>
+  <!-- SANDBOX ONLY — interactive 3D object prototypes before main site integration. -->
+  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="lab">
+    <header class="lab__header">
+      <div class="lab__brand">
+        <span class="mono lab__tag">Test Sandbox — Interactive 3D Object Bar</span>
+        <h1 class="lab__title">Sak<em>Objects</em></h1>
+      </div>
+      <div class="lab__readout mono">
+        <span id="objCounter">01 / 05</span>
+        <span id="objName">Calculator</span>
+      </div>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Interactive 3D object viewer">
+      <p id="stage-help" class="visually-hidden">
+        Interactive 3D viewer. Grab and drag empty space or edges to rotate. Each object works directly: click calculator buttons to calculate, click the noodle pack to open it, click the ID pass to flip it, or press Space to play the Chrome Dino game.
+      </p>
+
+      <div class="object-mount" id="objectMount"
+           tabindex="0"
+           role="group"
+           aria-roledescription="3D object"
+           aria-label="Calculator — drag to rotate"
+           aria-describedby="stage-help">
+
+        <!-- =====================================================
+             01 — WORKING 3D CALCULATOR
+             ===================================================== -->
+        <div class="model model--calc is-active" data-index="0" data-name="Calculator" data-sub="Interactive 3D Calculator · Click keys to compute">
+          <div class="box box--calc">
+            <div class="box__face box__face--front calc-front" id="calcFront">
+              <div class="calc-top mono">
+                <span>SAK-01</span>
+                <span>WORKING MODEL</span>
+              </div>
+              <div class="calc-screen" aria-live="polite">
+                <span class="calc-screen__expr mono" id="calcExpr">READY</span>
+                <span class="calc-screen__val mono" id="calcVal">0</span>
+              </div>
+              <div class="calc-keys" role="group" aria-label="Calculator keypad">
+                <button type="button" class="key key--muted" data-calc="clear" aria-label="Clear">C</button>
+                <button type="button" class="key key--muted" data-calc="back" aria-label="Backspace">⌫</button>
+                <button type="button" class="key key--muted" data-calc="percent" aria-label="Percent">%</button>
+                <button type="button" class="key key--accent" data-calc="/" aria-label="Divide">÷</button>
+
+                <button type="button" class="key" data-calc="7">7</button>
+                <button type="button" class="key" data-calc="8">8</button>
+                <button type="button" class="key" data-calc="9">9</button>
+                <button type="button" class="key key--accent" data-calc="*" aria-label="Multiply">×</button>
+
+                <button type="button" class="key" data-calc="4">4</button>
+                <button type="button" class="key" data-calc="5">5</button>
+                <button type="button" class="key" data-calc="6">6</button>
+                <button type="button" class="key key--accent" data-calc="-" aria-label="Subtract">−</button>
+
+                <button type="button" class="key" data-calc="1">1</button>
+                <button type="button" class="key" data-calc="2">2</button>
+                <button type="button" class="key" data-calc="3">3</button>
+                <button type="button" class="key key--accent" data-calc="+" aria-label="Add">+</button>
+
+                <button type="button" class="key key--wide" data-calc="0">0</button>
+                <button type="button" class="key" data-calc="." aria-label="Decimal point">.</button>
+                <button type="button" class="key key--eq" data-calc="=" aria-label="Equals">=</button>
+              </div>
+            </div>
+            <div class="box__face box__face--back calc-back">
+              <span class="mono">MODEL // SAK-CALC-01</span>
+              <pre class="calc-back__code mono">def calculate(a, b, op):
+  if op == "+": return a + b
+  if op == "-": return a - b
+  if op == "*": return a * b
+  if op == "/":
+    return "ERR" if b == 0 else a / b</pre>
+              <span class="mono">PYTHON LOGIC · CLICK FRONT KEYS</span>
+            </div>
+            <div class="box__face box__face--right"></div>
+            <div class="box__face box__face--left"></div>
+            <div class="box__face box__face--top"></div>
+            <div class="box__face box__face--bottom"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             02 — NOODLE PACK (Click to tear open & reveal noodle top)
+             ===================================================== -->
+        <div class="model model--noodles" data-index="1" data-name="Noodles" data-sub="Noodle Pack · Click packet to open & reveal noodles" hidden>
+          <div class="pack-wrap" id="noodlePack">
+            <!-- Rising 3D noodle cake revealed when opened -->
+            <div class="noodle-cake" aria-hidden="true">
+              <div class="box box--cake">
+                <div class="box__face box__face--front cake-side"></div>
+                <div class="box__face box__face--back cake-side"></div>
+                <div class="box__face box__face--right cake-side"></div>
+                <div class="box__face box__face--left cake-side"></div>
+                <div class="box__face box__face--top cake-top">
+                  <div class="cake-waves"></div>
+                  <span class="cake-bit cake-bit--scallion1"></span>
+                  <span class="cake-bit cake-bit--scallion2"></span>
+                  <span class="cake-bit cake-bit--chili"></span>
+                  <span class="cake-bit cake-bit--egg"></span>
+                </div>
+                <div class="box__face box__face--bottom"></div>
+              </div>
+            </div>
+
+            <!-- 3D Noodle Packet -->
+            <div class="box box--pack">
+              <div class="pack-crimp pack-crimp--top" aria-hidden="true"></div>
+              <div class="pack-crimp pack-crimp--bottom" aria-hidden="true"></div>
+
+              <div class="box__face box__face--front pack-front">
+                <div class="pack-head mono">
+                  <span>VOL. 02</span>
+                  <span>NET 85G</span>
+                </div>
+                <div class="pack-emblem" aria-hidden="true">
+                  <span class="pack-bowl-ring"></span>
+                  <span class="pack-chopstick-line pack-chopstick-line--1"></span>
+                  <span class="pack-chopstick-line pack-chopstick-line--2"></span>
+                </div>
+                <div class="pack-title-block">
+                  <span class="pack-brand">NOOD<em>LES</em></span>
+                  <span class="pack-flavor mono">SPICY INSTANT PACK</span>
+                </div>
+                <div class="pack-foot mono">
+                  <span id="noodleStateLabel">CLICK TO OPEN</span>
+                  <span>HOT // 02</span>
+                </div>
+              </div>
+
+              <div class="box__face box__face--back pack-back">
+                <span class="mono pack-back__title">NUTRITION // LATE NIGHT</span>
+                <dl class="pack-facts mono">
+                  <div><dt>Energy</dt><dd>100% Focus</dd></div>
+                  <div><dt>Flavor</dt><dd>Spicy Broth</dd></div>
+                  <div><dt>Cook Time</dt><dd>3 Min 00 Sec</dd></div>
+                  <div><dt>Pairing</dt><dd>Music + Python</dd></div>
+                </dl>
+                <span class="mono pack-back__bar">|||| || ||| |||| |||</span>
+              </div>
+
+              <div class="box__face box__face--right pack-edge"></div>
+              <div class="box__face box__face--left pack-edge"></div>
+              <div class="box__face box__face--top pack-rim"></div>
+              <div class="box__face box__face--bottom pack-edge"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             03 — ME (Enhanced 3D SakDev Student / Creator Pass)
+             ===================================================== -->
+        <div class="model model--me" data-index="2" data-name="ME" data-sub="SakDev Creator Pass · Click card to flip" hidden>
+          <div class="pass-hardware" aria-hidden="true">
+            <span class="pass-ring"></span>
+            <span class="pass-clip"></span>
+          </div>
+          <div class="box box--me" id="mePass">
+            <div class="box__face box__face--front me-front">
+              <span class="me-foil" aria-hidden="true"></span>
+              <span class="me-reg me-reg--tl" aria-hidden="true">+</span>
+              <span class="me-reg me-reg--tr" aria-hidden="true">+</span>
+
+              <div class="me-head mono">
+                <span>ACLEDA UNIV.</span>
+                <span>PASS // 03</span>
+              </div>
+
+              <div class="me-photo-slot">
+                <span class="me-slot-corner me-slot-corner--tl" aria-hidden="true"></span>
+                <span class="me-slot-corner me-slot-corner--br" aria-hidden="true"></span>
+                <span class="mono">[TODO: PHOTO]</span>
+              </div>
+
+              <div class="me-identity">
+                <span class="me-role mono">DATA SCIENCE MAJOR</span>
+                <span class="me-name">Sak<em>Dev</em></span>
+              </div>
+
+              <div class="me-meta-grid mono">
+                <div><span>COLLECTION</span><strong>VOL. 01</strong></div>
+                <div><span>STATUS</span><strong>BUILDING</strong></div>
+                <div><span>YEAR</span><strong>2026</strong></div>
+              </div>
+
+              <div class="me-barcode" aria-hidden="true"></div>
+            </div>
+
+            <div class="box__face box__face--back me-back">
+              <div class="me-back__head mono">
+                <span class="me-back__tag">OWNER TELEMETRY</span>
+                <span>ID 003</span>
+              </div>
+              <dl class="me-specs mono">
+                <div><dt>Life Battery</dt><dd>Music (Essential)</dd></div>
+                <div><dt>Sports</dt><dd>Football · Volleyball · Badminton · Swimming</dd></div>
+                <div><dt>Current Stack</dt><dd>Python (Basic) · HTML · SQL</dd></div>
+                <div><dt>Study Habit</dt><dd>Handwritten Notes</dd></div>
+                <div><dt>Tel</dt><dd>xxxxxxxxxxxx</dd></div>
+              </dl>
+              <div class="me-back__foot mono">
+                <span>SAKDEV ARCHIVE</span>
+                <span>CLICK TO FLIP</span>
+              </div>
+            </div>
+            <div class="box__face box__face--right"></div>
+            <div class="box__face box__face--left"></div>
+            <div class="box__face box__face--top"></div>
+            <div class="box__face box__face--bottom"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             04 — PLAYABLE 3D CHROME DINO GAME
+             ===================================================== -->
+        <div class="model model--dino" data-index="3" data-name="Chrome Dino Game" data-sub="Playable 3D Runner · Space or Click to jump" hidden>
+          <div class="dino-scene" id="dinoScene">
+            <div class="dino-hud mono">
+              <span id="dinoHi">HI 00000</span>
+              <span id="dinoScore">00000</span>
+            </div>
+
+            <div class="dino-status mono" id="dinoStatus">PRESS SPACE OR CLICK TO RUN</div>
+
+            <div class="dino-actor" id="dinoActor">
+              <div class="dino-body" id="dinoBody"></div>
+              <div class="dino-legs dino-legs--a" id="dinoLegsA"></div>
+              <div class="dino-legs dino-legs--b" id="dinoLegsB" hidden></div>
+            </div>
+
+            <div class="cactus-actor" id="cactusA" hidden></div>
+            <div class="cactus-actor" id="cactusB" hidden></div>
+
+            <div class="box box--ground">
+              <div class="box__face box__face--front"></div>
+              <div class="box__face box__face--back"></div>
+              <div class="box__face box__face--right"></div>
+              <div class="box__face box__face--left"></div>
+              <div class="box__face box__face--top ground-top" id="groundTop"></div>
+              <div class="box__face box__face--bottom"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             05 — 3D CHESS BOARD (Orbiting Pieces -> 2D Playable Game)
+             ===================================================== -->
+        <div class="model model--chess" id="chessModel" data-index="4" data-name="Chess Board" data-sub="3D Orbiting Board · Click PLAY for 2D Chess" hidden>
+          <div class="chess-hud mono" id="chessHud" hidden>
+            <span class="chess-hud__status" id="chessStatus" aria-live="polite">White to move</span>
+            <button type="button" class="chess-hud__btn" id="chessResetBtn">Reset</button>
+          </div>
+
+          <div class="chess-stage">
+            <!-- Orbiting 3D pieces ring (visible in 3D showcase mode) -->
+            <div class="chess-orbit" id="chessOrbit" aria-hidden="true"></div>
+
+            <!-- 3D Board Slab (flattens into 2D playable board on PLAY) -->
+            <div class="box box--chess">
+              <div class="box__face box__face--front chess-top">
+                <div class="chess-grid" id="chessGrid" role="grid" aria-label="Chess board"></div>
+              </div>
+              <div class="box__face box__face--back chess-back">
+                <span class="mono">SAKDEV // CHESS-05</span>
+                <span class="mono">8 × 8 LEGAL ENGINE</span>
+                <span class="mono">CLICK PLAY FOR 2D MODE</span>
+              </div>
+              <div class="box__face box__face--right"></div>
+              <div class="box__face box__face--left"></div>
+              <div class="box__face box__face--top"></div>
+              <div class="box__face box__face--bottom"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Invisible item bar controls -->
+    <footer class="bar">
+      <div class="bar__info">
+        <span class="bar__sub mono" id="objSub">Interactive 3D Calculator · Click keys to compute</span>
+        <p class="bar__hint mono" aria-hidden="true">Drag to rotate · Release to return · Scroll / ← → to switch · F to flip</p>
+      </div>
+
+      <nav class="bar__controls" aria-label="Object switcher">
+        <button class="btn btn--ghost" id="prevBtn" type="button" aria-label="Previous 3D object">← Prev</button>
+        <div class="bar__slots" role="tablist" aria-label="Object slots">
+          <button class="slot is-active" role="tab" aria-selected="true" data-index="0" aria-label="Slot 1: Calculator">01</button>
+          <button class="slot" role="tab" aria-selected="false" data-index="1" aria-label="Slot 2: Noodles">02</button>
+          <button class="slot" role="tab" aria-selected="false" data-index="2" aria-label="Slot 3: ME">03</button>
+          <button class="slot" role="tab" aria-selected="false" data-index="3" aria-label="Slot 4: Chrome Dino Game">04</button>
+          <button class="slot" role="tab" aria-selected="false" data-index="4" aria-label="Slot 5: Chess Board">05</button>
+        </div>
+        <button class="btn btn--ghost" id="nextBtn" type="button" aria-label="Next 3D object">Next →</button>
+        <button class="btn" id="actionBtn" type="button" hidden>Open Pack</button>
+        <button class="btn btn--ghost" id="flipBtn" type="button">Flip</button>
+        <button class="btn btn--ghost" id="soundBtn" type="button" aria-pressed="true" aria-label="Toggle sound effects">Sound: On</button>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="objects.js?v=6" defer></script>
+</body>
+</html>
