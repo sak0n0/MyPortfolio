@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SakDev — Data Science Portfolio &amp; Collection</title>
+  <meta name="description" content="SakDev — Personal developer portfolio of a Data Science student at ACLEDA University of Business. Interactive 3D collection, Python projects, and field notes.">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <!-- Persistent 4-column structural hairline grid (Reference R-01) -->
+  <div class="grid-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- =========================================================
+       STICKY HEADER (4-column grid aligned)
+       ========================================================= -->
+  <header class="site-header">
+    <a class="site-header__brand" href="#top">Sak<em>Dev</em></a>
+
+    <nav class="site-header__nav mono" aria-label="Primary navigation">
+      <a href="#top">00 Stage</a>
+      <a href="#works">01 Works</a>
+      <a href="#notes">02 Notes</a>
+      <a href="#about">03 About</a>
+      <a href="#contact">04 Contact</a>
+    </nav>
+
+    <div class="site-header__actions mono">
+      <button class="hdr-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Toggle sound effects">SFX: On</button>
+      <!-- [TODO: Replace with your real email address] -->
+      <a class="link-arrow" href="mailto:[TODO-email@example.com]">↳ Email me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 00 — HERO & UNIFIED 3D OBJECT BAR
+         ========================================================= -->
+    <section class="hero" id="top" aria-label="Interactive 3D showcase">
+      <div class="hero__intro">
+        <p class="hero__kicker mono">Data Science · ACLEDA University of Business</p>
+        <h1 class="hero__title">Sak<em>Dev</em></h1>
+      </div>
+
+      <div class="hero__status mono">
+        <span id="objCounter">01 / 05</span>
+        <span id="objName">CD Boombox</span>
+      </div>
+
+      <!-- Nearby CD Collection Rack (shown alongside Slot 01 Boombox) -->
+      <aside class="hero__side hero__side--left cd-shelf" id="cdShelf" aria-label="CD Album Collection">
+        <p class="cd-shelf__title mono">CD Collection</p>
+        <div class="cd-shelf__list" id="cdList" role="list"></div>
+      </aside>
+
+      <!-- Shared 3D Stage -->
+      <div class="stage" id="stage">
+        <p id="stage-help" class="visually-hidden">
+          Interactive 3D showcase. Grab and drag to rotate any object; release to return. Use Previous and Next buttons, slot tabs 01 through 05, or keys 1 through 5 to switch items. Press F to flip.
+        </p>
+
+        <div class="object-mount" id="objectMount"
+             tabindex="0"
+             role="group"
+             aria-roledescription="3D object"
+             aria-label="CD Boombox — drag to rotate"
+             aria-describedby="stage-help">
+
+          <!-- 01 — 3D RETRO WOOD & CHARCOAL CD BOOMBOX -->
+          <div class="model model--boombox is-active" id="boomboxModel" data-index="0" data-name="CD Boombox" data-sub="Pick a CD from the collection to load &amp; play">
+            <div class="box box--boom">
+              <!-- Front walnut face with inset charcoal speaker panel -->
+              <div class="box__face box__face--front boom-front">
+                <div class="boom-panel">
+                  <span class="boom-speaker boom-speaker--l" aria-hidden="true"></span>
+                  <span class="boom-badge mono">
+                    <span class="boom-badge__mark" aria-hidden="true">✦</span>
+                    <span>SAKDEV</span>
+                  </span>
+                  <span class="boom-speaker boom-speaker--r" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- Back walnut face -->
+              <div class="box__face box__face--back boom-back">
+                <span class="mono">SAKDEV AUDIO // BB-01</span>
+                <span class="mono">RETRO CD TURNTABLE</span>
+              </div>
+
+              <!-- Wood side & bottom faces -->
+              <div class="box__face box__face--right boom-wood"></div>
+              <div class="box__face box__face--left boom-wood boom-wood--dark"></div>
+              <div class="box__face box__face--bottom boom-wood boom-wood--dark"></div>
+
+              <!-- Top charcoal deck: CD platter, brass tonearm, brass knob, hinged clear dust lid -->
+              <div class="box__face box__face--top boom-top">
+                <div class="boom-deck">
+                  <!-- Rear hinges -->
+                  <span class="boom-hinge boom-hinge--l" aria-hidden="true"></span>
+                  <span class="boom-hinge boom-hinge--r" aria-hidden="true"></span>
+
+                  <!-- Clear hinged dust cover lid -->
+                  <div class="boom-lid" aria-hidden="true">
+                    <span class="boom-lid__lip"></span>
+                  </div>
+
+                  <!-- Recessed CD platter well + gliding/spinning CD disc -->
+                  <div class="boom-well">
+                    <span class="boom-notch" aria-hidden="true"></span>
+                    <div class="boom-disc-carrier" id="boomDiscCarrier">
+                      <div class="boom-disc" id="boomDisc">
+                        <span class="boom-disc__label" id="boomDiscLabel">VOL 01</span>
+                      </div>
+                    </div>
+                    <span class="boom-spindle" aria-hidden="true"></span>
+                  </div>
+
+                  <!-- Brushed brass tonearm assembly -->
+                  <div class="boom-arm-pivot" aria-hidden="true">
+                    <span class="boom-arm-base"></span>
+                    <div class="boom-arm">
+                      <span class="boom-arm-rod"></span>
+                      <span class="boom-arm-head"></span>
+                    </div>
+                  </div>
+
+                  <!-- Brushed brass volume knob + 4 micro buttons -->
+                  <div class="boom-controls" aria-hidden="true">
+                    <div class="boom-micro-btns">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="boom-knob"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 — NOODLE PACK -->
+          <div class="model model--noodles" data-index="1" data-name="Noodles" data-sub="Noodle Pack · Click packet to open &amp; reveal noodles" hidden>
+            <div class="pack-wrap" id="noodlePack">
+              <div class="noodle-cake" aria-hidden="true">
+                <div class="box box--cake">
+                  <div class="box__face box__face--front cake-side"></div>
+                  <div class="box__face box__face--back cake-side"></div>
+                  <div class="box__face box__face--right cake-side"></div>
+                  <div class="box__face box__face--left cake-side"></div>
+                  <div class="box__face box__face--top cake-top">
+                    <div class="cake-waves"></div>
+                    <span class="cake-bit cake-bit--scallion1"></span>
+                    <span class="cake-bit cake-bit--scallion2"></span>
+                    <span class="cake-bit cake-bit--chili"></span>
+                    <span class="cake-bit cake-bit--egg"></span>
+                  </div>
+                  <div class="box__face box__face--bottom"></div>
+                </div>
+              </div>
+
+              <div class="box box--pack">
+                <div class="pack-crimp pack-crimp--top" aria-hidden="true"></div>
+                <div class="pack-crimp pack-crimp--bottom" aria-hidden="true"></div>
+
+                <div class="box__face box__face--front pack-front">
+                  <div class="pack-head mono">
+                    <span>VOL. 02</span>
+                    <span>NET 85G</span>
+                  </div>
+                  <div class="pack-emblem" aria-hidden="true">
+                    <span class="pack-bowl-ring"></span>
+                    <span class="pack-chopstick-line pack-chopstick-line--1"></span>
+                    <span class="pack-chopstick-line pack-chopstick-line--2"></span>
+                  </div>
+                  <div class="pack-title-block">
+                    <span class="pack-brand">NOOD<em>LES</em></span>
+                    <span class="pack-flavor mono">SPICY INSTANT PACK</span>
+                  </div>
+                  <div class="pack-foot mono">
+                    <span id="noodleStateLabel">CLICK TO OPEN</span>
+                    <span>HOT // 03</span>
+                  </div>
+                </div>
+
+                <div class="box__face box__face--back pack-back">
+                  <span class="mono pack-back__title">NUTRITION // LATE NIGHT</span>
+                  <dl class="pack-facts mono">
+                    <div><dt>Energy</dt><dd>100% Focus</dd></div>
+                    <div><dt>Flavor</dt><dd>Spicy Broth</dd></div>
+                    <div><dt>Cook Time</dt><dd>3 Min 00 Sec</dd></div>
+                    <div><dt>Pairing</dt><dd>Music + Python</dd></div>
+                  </dl>
+                  <span class="mono pack-back__bar">|||| || ||| |||| |||</span>
+                </div>
+
+                <div class="box__face box__face--right pack-edge"></div>
+                <div class="box__face box__face--left pack-edge"></div>
+                <div class="box__face box__face--top pack-rim"></div>
+                <div class="box__face box__face--bottom pack-edge"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 — ME CREATOR PASS -->
+          <div class="model model--me" data-index="2" data-name="ME" data-sub="SakDev Creator Pass · Click card to flip" hidden>
+            <div class="pass-hardware" aria-hidden="true">
+              <span class="pass-ring"></span>
+              <span class="pass-clip"></span>
+            </div>
+            <div class="box box--me" id="mePass">
+              <div class="box__face box__face--front me-front">
+                <span class="me-foil" aria-hidden="true"></span>
+                <span class="me-reg me-reg--tl" aria-hidden="true">+</span>
+                <span class="me-reg me-reg--tr" aria-hidden="true">+</span>
+
+                <div class="me-head mono">
+                  <span>ACLEDA UNIV.</span>
+                  <span>PASS // 04</span>
+                </div>
+
+                <div class="me-photo-slot">
+                  <span class="me-slot-corner me-slot-corner--tl" aria-hidden="true"></span>
+                  <span class="me-slot-corner me-slot-corner--br" aria-hidden="true"></span>
+                  <span class="mono">[TODO: PHOTO]</span>
+                </div>
+
+                <div class="me-identity">
+                  <span class="me-role mono">DATA SCIENCE MAJOR</span>
+                  <span class="me-name">Sak<em>Dev</em></span>
+                </div>
+
+                <div class="me-meta-grid mono">
+                  <div><span>COLLECTION</span><strong>VOL. 01</strong></div>
+                  <div><span>STATUS</span><strong>BUILDING</strong></div>
+                  <div><span>YEAR</span><strong>2026</strong></div>
+                </div>
+
+                <div class="me-barcode" aria-hidden="true"></div>
+              </div>
+
+              <div class="box__face box__face--back me-back">
+                <div class="me-back__head mono">
+                  <span class="me-back__tag">OWNER TELEMETRY</span>
+                  <span>ID 004</span>
+                </div>
+                <dl class="me-specs mono">
+                  <div><dt>Life Battery</dt><dd>Music (Essential)</dd></div>
+                  <div><dt>Sports</dt><dd>Football · Volleyball · Badminton · Swimming</dd></div>
+                  <div><dt>Current Stack</dt><dd>Python (Basic) · HTML · SQL</dd></div>
+                  <div><dt>Study Habit</dt><dd>Handwritten Notes</dd></div>
+                  <div><dt>Tel</dt><dd>xxxxxxxxxxxx</dd></div>
+                </dl>
+                <div class="me-back__foot mono">
+                  <span>SAKDEV ARCHIVE</span>
+                  <span>CLICK TO FLIP</span>
+                </div>
+              </div>
+              <div class="box__face box__face--right"></div>
+              <div class="box__face box__face--left"></div>
+              <div class="box__face box__face--top"></div>
+              <div class="box__face box__face--bottom"></div>
+            </div>
+          </div>
+
+          <!-- 04 — PLAYABLE 3D CHROME DINO GAME -->
+          <div class="model model--dino" data-index="3" data-name="Chrome Dino Game" data-sub="Playable 3D Runner · Space or Click to jump" hidden>
+            <div class="dino-scene" id="dinoScene">
+              <div class="dino-hud mono">
+                <span id="dinoHi">HI 00000</span>
+                <span id="dinoScore">00000</span>
+              </div>
+
+              <div class="dino-status mono" id="dinoStatus">PRESS SPACE OR CLICK TO RUN</div>
+
+              <div class="dino-actor" id="dinoActor">
+                <div class="dino-body" id="dinoBody"></div>
+                <div class="dino-legs dino-legs--a" id="dinoLegsA"></div>
+                <div class="dino-legs dino-legs--b" id="dinoLegsB" hidden></div>
+              </div>
+
+              <div class="cactus-actor" id="cactusA" hidden></div>
+              <div class="cactus-actor" id="cactusB" hidden></div>
+
+              <div class="box box--ground">
+                <div class="box__face box__face--front"></div>
+                <div class="box__face box__face--back"></div>
+                <div class="box__face box__face--right"></div>
+                <div class="box__face box__face--left"></div>
+                <div class="box__face box__face--top ground-top" id="groundTop"></div>
+                <div class="box__face box__face--bottom"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 05 — 3D CHESS BOARD (Asteroid Belt Orbit -> 2D Playable Chess) -->
+          <div class="model model--chess" id="chessModel" data-index="4" data-name="Chess Board" data-sub="3D Orbiting Pieces · Click PLAY for 2D Chess" hidden>
+            <div class="chess-hud mono" id="chessHud" hidden>
+              <span class="chess-hud__status" id="chessStatus" aria-live="polite">White to move</span>
+              <button type="button" class="chess-hud__btn" id="chessResetBtn">Reset</button>
+            </div>
+
+            <div class="chess-stage">
+              <div class="chess-orbit" id="chessOrbit" aria-hidden="true"></div>
+
+              <div class="box box--chess">
+                <div class="box__face box__face--front chess-top">
+                  <div class="chess-grid" id="chessGrid" role="grid" aria-label="Chess board"></div>
+                </div>
+                <div class="box__face box__face--back chess-back">
+                  <span class="mono">SAKDEV // CHESS-06</span>
+                  <span class="mono">8 × 8 LEGAL ENGINE</span>
+                  <span class="mono">CLICK PLAY FOR 2D MODE</span>
+                </div>
+                <div class="box__face box__face--right"></div>
+                <div class="box__face box__face--left"></div>
+                <div class="box__face box__face--top"></div>
+                <div class="box__face box__face--bottom"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right axis live playback readout -->
+      <div class="hero__side hero__side--right mono now-playing">
+        <span class="now-playing__label" id="npState" aria-live="polite">Not playing</span>
+        <span class="now-playing__track" id="npTrack">Tena — Love Is Singular</span>
+        <span class="now-playing__time" id="npTime" aria-hidden="true">00:00 / --:--</span>
+      </div>
+
+      <!-- Invisible item bar & controls -->
+      <div class="hero__bar">
+        <div class="hero__bar-info">
+          <span class="bar__sub mono" id="objSub">Pick a CD from the collection to load &amp; play</span>
+          <div class="bar__meta-row mono">
+            <span>Drag to rotate · Use buttons or keys 1–5 to switch · Vertical scroll explores below</span>
+            <a class="link-arrow" href="#works">↓ Scroll to collection</a>
+          </div>
+        </div>
+
+        <nav class="bar__controls" aria-label="3D object switcher">
+          <button class="btn btn--ghost" id="prevBtn" type="button" aria-label="Previous 3D object">← Prev</button>
+          <div class="bar__slots" role="tablist" aria-label="Object slots">
+            <button class="slot is-active" role="tab" aria-selected="true" data-index="0" aria-label="Slot 1: CD Boombox">01</button>
+            <button class="slot" role="tab" aria-selected="false" data-index="1" aria-label="Slot 2: Noodles">02</button>
+            <button class="slot" role="tab" aria-selected="false" data-index="2" aria-label="Slot 3: ME">03</button>
+            <button class="slot" role="tab" aria-selected="false" data-index="3" aria-label="Slot 4: Chrome Dino Game">04</button>
+            <button class="slot" role="tab" aria-selected="false" data-index="4" aria-label="Slot 5: Chess Board">05</button>
+          </div>
+          <button class="btn btn--ghost" id="nextBtn" type="button" aria-label="Next 3D object">Next →</button>
+          <button class="btn" id="actionBtn" type="button">▶ Play Music</button>
+          <button class="btn btn--ghost" id="flipBtn" type="button">Flip</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01 — THE COLLECTION (Dark Stage Theme)
+         ========================================================= -->
+    <section class="works" id="works" aria-label="The Collection">
+      <header class="section-header">
+        <p class="section-kicker mono">01 — Selected Works</p>
+        <h2 class="section-title">The <em>Collection</em></h2>
+      </header>
+
+      <div class="works__readout" role="region" aria-label="Active project readout">
+        <span class="edge-marker edge-marker--left" aria-hidden="true"></span>
+        <div class="works__counter mono">
+          <span id="worksIndex">01 / 01</span>
+          <div class="works__nav">
+            <button class="works__nav-btn" id="prevWorkBtn" type="button" aria-label="Previous project" disabled>←</button>
+            <button class="works__nav-btn" id="nextWorkBtn" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <div class="works__name" id="worksName">Calculator</div>
+        <div class="works__meta mono" id="worksMeta">Python · / 2026</div>
+        <div class="works__action mono">
+          <button class="link-arrow link-btn" id="flipWorkCalcBtn" type="button">↻ Flip 3D</button>
+          <button class="link-arrow link-btn" id="inspectBtn" type="button" aria-expanded="false" aria-controls="linerNotes">
+            ↳ View liner notes
+          </button>
+        </div>
+        <span class="edge-marker edge-marker--right" aria-hidden="true"></span>
+      </div>
+
+      <div class="works__stage" id="worksStage">
+        <article class="project-card project-card--model is-active" data-index="0" aria-label="Project 01: Interactive 3D Python Calculator">
+          <div class="work-calc-mount" id="workCalcMount" tabindex="0" role="group" aria-roledescription="3D calculator" aria-label="3D Calculator — click keys to compute or drag to rotate">
+            <div class="box box--calc">
+              <div class="box__face box__face--front calc-front" id="calcFront">
+                <div class="calc-top mono">
+                  <span>TRACK 01</span>
+                  <span>PYTHON</span>
+                </div>
+                <div class="calc-screen" aria-live="polite">
+                  <span class="calc-screen__expr mono" id="calcExpr">READY</span>
+                  <span class="calc-screen__val mono" id="calcVal">0</span>
+                </div>
+                <div class="calc-keys" role="group" aria-label="Calculator keypad">
+                  <button type="button" class="key key--muted" data-calc="clear" aria-label="Clear">C</button>
+                  <button type="button" class="key key--muted" data-calc="back" aria-label="Backspace">⌫</button>
+                  <button type="button" class="key key--muted" data-calc="percent" aria-label="Percent">%</button>
+                  <button type="button" class="key key--accent" data-calc="/" aria-label="Divide">÷</button>
+
+                  <button type="button" class="key" data-calc="7">7</button>
+                  <button type="button" class="key" data-calc="8">8</button>
+                  <button type="button" class="key" data-calc="9">9</button>
+                  <button type="button" class="key key--accent" data-calc="*" aria-label="Multiply">×</button>
+
+                  <button type="button" class="key" data-calc="4">4</button>
+                  <button type="button" class="key" data-calc="5">5</button>
+                  <button type="button" class="key" data-calc="6">6</button>
+                  <button type="button" class="key key--accent" data-calc="-" aria-label="Subtract">−</button>
+
+                  <button type="button" class="key" data-calc="1">1</button>
+                  <button type="button" class="key" data-calc="2">2</button>
+                  <button type="button" class="key" data-calc="3">3</button>
+                  <button type="button" class="key key--accent" data-calc="+" aria-label="Add">+</button>
+
+                  <button type="button" class="key key--wide" data-calc="0">0</button>
+                  <button type="button" class="key" data-calc="." aria-label="Decimal point">.</button>
+                  <button type="button" class="key key--eq" data-calc="=" aria-label="Equals">=</button>
+                </div>
+              </div>
+              <div class="box__face box__face--back calc-back">
+                <span class="mono">TRACK 01 // SAK-CALC</span>
+                <pre class="calc-back__code mono">def calculate(a, b, op):
+  if op == "+": return a + b
+  if op == "-": return a - b
+  if op == "*": return a * b
+  if op == "/":
+    return "ERR" if b == 0 else a / b</pre>
+                <span class="mono">PYTHON LOGIC · CLICK FRONT KEYS</span>
+              </div>
+              <div class="box__face box__face--right"></div>
+              <div class="box__face box__face--left"></div>
+              <div class="box__face box__face--top"></div>
+              <div class="box__face box__face--bottom"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card is-queued" data-index="1" tabindex="0" aria-label="Project 02: In progress">
+          <div class="project-card__inner project-card__inner--queued">
+            <span class="project-card__top mono">Track 02 — Queued</span>
+            <h3 class="project-card__title">In <em>Progress</em></h3>
+            <span class="project-card__bottom mono">[TODO: Next investigation]</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="liner-notes" id="linerNotes" hidden>
+        <div class="liner-notes__col">
+          <p class="liner-notes__label mono">Liner notes — 01 / Calculator</p>
+          <p class="liner-notes__desc">
+            A Python calculator function built to practice arithmetic logic, conditional branching, and clean input handling.
+          </p>
+          <p class="liner-notes__todo mono">[TODO: Replace the sample snippet below with your exact Python code]</p>
+          <pre class="code-block"><code>def calculate(a, b, op):
+    if op == "+":
+        return a + b
+    elif op == "-":
+        return a - b
+    elif op == "*":
+        return a * b
+    elif op == "/":
+        return "Error: division by zero" if b == 0 else a / b
+    return "Invalid operator"</code></pre>
+        </div>
+
+        <div class="liner-notes__col">
+          <p class="liner-notes__label mono">Interactive test pad</p>
+          <form class="calc-pad" id="calcForm">
+            <div class="calc-pad__row">
+              <label class="calc-pad__field">
+                <span class="mono">Value A</span>
+                <input type="number" step="any" id="calcA" value="12" required>
+              </label>
+              <label class="calc-pad__field calc-pad__field--op">
+                <span class="mono">Op</span>
+                <select id="calcOp" aria-label="Operator">
+                  <option value="+">+</option>
+                  <option value="-">−</option>
+                  <option value="*">×</option>
+                  <option value="/">÷</option>
+                </select>
+              </label>
+              <label class="calc-pad__field">
+                <span class="mono">Value B</span>
+                <input type="number" step="any" id="calcB" value="4" required>
+              </label>
+            </div>
+            <div class="calc-pad__footer">
+              <button class="btn" type="submit">Run calculate()</button>
+              <output class="calc-pad__result mono" id="calcResult" aria-live="polite">= 16</output>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 — FIELD NOTES / LEARNING LOG (Triggers Warm Paper Theme)
+         ========================================================= -->
+    <section class="notes" id="notes" data-theme="paper" aria-label="Field Notes">
+      <header class="section-header section-header--split">
+        <div>
+          <p class="section-kicker mono">02 — Learning Log</p>
+          <h2 class="section-title">Field <em>Notes</em></h2>
+        </div>
+        <p class="section-lead">
+          I write notes to remember concepts better—breaking down what I learn in Python, SQL, and web fundamentals step by step.
+        </p>
+      </header>
+
+      <ol class="notes-list">
+        <li class="note-row">
+          <span class="note-row__id mono">Note 01 · Python</span>
+          <h3 class="note-row__title">Functions &amp; Conditional Logic</h3>
+          <p class="note-row__body">
+            Building the calculator function taught me how parameters, return values, and edge cases like dividing by zero fit together cleanly.
+          </p>
+          <span class="note-row__status mono">Basic</span>
+        </li>
+
+        <li class="note-row">
+          <span class="note-row__id mono">Note 02 · SQL</span>
+          <h3 class="note-row__title">Structured Queries &amp; Tables</h3>
+          <p class="note-row__body">
+            Starting out with how relational tables organize records and how queries filter and summarize data for analysis.
+          </p>
+          <span class="note-row__status mono">Beginner</span>
+        </li>
+
+        <li class="note-row">
+          <span class="note-row__id mono">Note 03 · HTML &amp; Web</span>
+          <h3 class="note-row__title">Semantic Structure &amp; Layout</h3>
+          <p class="note-row__body">
+            Learning how semantic HTML landmarks, CSS grid systems, and small scripts come together to ship a real site online.
+          </p>
+          <span class="note-row__status mono">Beginner</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — ABOUT & IDENTITY MATRIX (Warm Paper Theme)
+         ========================================================= -->
+    <section class="about" id="about" data-theme="paper" aria-label="About SakDev">
+      <header class="section-header section-header--split">
+        <div>
+          <p class="section-kicker mono">03 — Identity</p>
+          <h2 class="section-title">About <em>SakDev</em></h2>
+        </div>
+        <p class="section-lead">
+          University student majoring in <strong>Data Science at ACLEDA University of Business</strong>. Building an honest archive of code, interactive experiments, and notes as I grow.
+        </p>
+      </header>
+
+      <dl class="about-grid">
+        <div class="about-cell">
+          <dt class="mono">01 / Study</dt>
+          <dd class="about-cell__main">Data Science</dd>
+          <dd class="about-cell__sub mono">ACLEDA University of Business</dd>
+        </div>
+
+        <div class="about-cell">
+          <dt class="mono">02 / Technical Stack</dt>
+          <dd class="about-cell__main">Python · HTML · SQL</dd>
+          <dd class="about-cell__sub mono">Python (Basic) · HTML &amp; SQL (Beginner)</dd>
+        </div>
+
+        <div class="about-cell">
+          <dt class="mono">03 / Off the Screen</dt>
+          <dd class="about-cell__main">Football · Volleyball · Badminton · Swimming</dd>
+          <dd class="about-cell__sub mono">Active Sport Rotation</dd>
+        </div>
+
+        <div class="about-cell">
+          <dt class="mono">04 / Life Battery</dt>
+          <dd class="about-cell__main">Music</dd>
+          <dd class="about-cell__sub mono">
+            Without it I can't live on · <a class="link-arrow" href="#top" id="jumpAlbumLink">↳ Play Vol. 01</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 04 — CONTACT FOOTER (Warm Paper Theme)
+       ========================================================= -->
+  <footer class="contact" id="contact" data-theme="paper" aria-label="Contact">
+    <div class="contact__main">
+      <p class="section-kicker mono">04 — Get in Touch</p>
+      <h2 class="contact__title">
+        <!-- [TODO: Replace with your real email address] -->
+        <a href="mailto:[TODO-email@example.com]">Let’s <em>connect.</em></a>
+      </h2>
+    </div>
+
+    <div class="contact__meta mono">
+      <div>
+        <span class="contact__label">Email</span>
+        <!-- [TODO: Replace with your real email address] -->
+        <a class="link-arrow" href="mailto:[TODO-email@example.com]">↳ [TODO: your-email@example.com]</a>
+      </div>
+      <div>
+        <span class="contact__label">Phone</span>
+        <span>xxxxxxxxxxxx</span>
+      </div>
+      <div>
+        <span class="contact__label">Archive</span>
+        <span>SakDev · Vol. 01 · 2026</span>
+      </div>
+      <div class="contact__top">
+        <a class="link-arrow" href="#top">↑ Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PERSISTENT YOUTUBE PLAYER DOCK (Loads ONLY on Play)
+       Kept visible (min 200×200) per YouTube API terms so music keeps playing while scrolling.
+       ========================================================= -->
+  <aside class="yt-dock" id="ytDock" hidden aria-label="Music player">
+    <div class="yt-dock__head mono">
+      <span id="ytDockState">Playing — Vol. 01</span>
+      <button type="button" class="yt-dock__btn" id="dockPlayBtn">❚❚ Pause</button>
+    </div>
+    <div class="yt-dock__frame"><div id="ytPlayer"></div></div>
+    <p class="yt-dock__error mono" id="sourceError" hidden></p>
+  </aside>
+
+  <script src="js/main.js?v=3" defer></script>
+</body>
+</html>

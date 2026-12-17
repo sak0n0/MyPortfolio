@@ -1,6 +1,6 @@
 # SITE_STRUCTURE.md
 
-> **Status: Proposed for Owner Approval (Phase 3 — Information Architecture & Phase 5 — Technical Architecture).**
+> **Status: Approved & Implemented (v1 in `index.html`, `css/styles.css`, `js/main.js`).**
 
 ## 1. Architectural Approach: Single-Page Experience with Persistent Audio
 Because the hero features a live music player (YouTube embed), **a single-page architecture with deep-linkable section anchors** is strongly recommended over separate HTML page reloads:

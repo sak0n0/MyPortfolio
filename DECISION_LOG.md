@@ -67,6 +67,23 @@ Format: each decision has an ID, date, status (Proposed / Approved / Rejected / 
 - **Status:** Approved (owner)
 - **Decision:** Drop the "Python as Markdown" idea. Site is hand-written HTML, CSS, vanilla JS.
 
+## D-018 — Slot 01 Replaced with 3D Retro CD Boombox & Nearby CD Collection (Supersedes D-009)
+- **Date:** 2026-11-22
+- **Status:** Approved (owner) & Implemented
+- **Decision:** Replace the Slot `01` 3D Vinyl Album sleeve with a 3D walnut-and-charcoal tabletop CD Boombox inspired by the owner's reference image (dual perforated speaker grilles, recessed CD platter, brushed brass tonearm & volume knob, hinged clear dust cover lid) paired with a nearby CD Collection shelf (`CD_COLLECTION` in `js/main.js`).
+- **Behavior:** Selecting any CD smoothly lifts the clear lid, glides the chosen CD onto the platter spindle, swings the brass tonearm over, spins the disc, pulses the speakers subtly, and plays the track via the lazy-loaded official YouTube dock.
+
+## D-017 — 3D Calculator Replaces Track 01 Card in The Collection
+- **Date:** 2026-11-22
+- **Status:** Approved (owner) & Implemented
+- **Decision:** Replace the flat Track 01 typographic card in Section `01 — The Collection` (`#works`) with the interactive, working 3D Calculator model (with its own smooth grab-to-rotate + `↻ Flip 3D` controls), leaving the Hero showcase with 5 personal objects (`01` Album, `02` Noodles, `03` ME, `04` Chrome Dino, `05` Chess Board).
+
+## D-016 — Full Production Portfolio Assembly (6-Slot Showcase + Full Scroll Flow)
+- **Date:** 2026-11-19
+- **Status:** Approved (owner) & Implemented
+- **Decision:** Integrate the 3D Album (`01`) and all 5 functional 3D objects (`02` Calculator, `03` Noodles, `04` ME, `05` Chrome Dino Game, `06` Chess Board) into one unified 6-slot hero stage at the top of the production single-page site (`index.html`, `css/styles.css`, `js/main.js`).
+- **Scroll UX Rules:** Vertical scrolling is never hijacked on the hero stage; switching objects uses buttons, slot tabs (`01–06`), or keys `1–6`. Hero height (`~92svh`) lets Section `01 — The Collection` peek cleanly, and the YouTube music dock stays visible in the bottom-right while scrolling so playback continues uninterrupted.
+
 ## D-015 — 3D Objects Test Space & Invisible Item Bar (`prototypes/objects/`)
 - **Date:** 2026-11-17
 - **Status:** Approved (owner) — upgraded to interactive functional models
